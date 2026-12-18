@@ -6,16 +6,16 @@
   "use strict";
 
   const FEDNOTES_CONFIG = Object.freeze({
-    FEEDBACK_FORM_URL: "https://docs.google.com/forms/d/e/1FAIpQLSdrY-aTuDRUCowlEyn4Zigzf3nBRpm9_Ceu0ilgwmDRBQxCmA/viewform?usp=header",
+    FEEDBACK_FORM_URL: "https://forms.gle/95izM9g4Vn3FUdSb6",
     FEEDBACK_FORM_URLS: Object.freeze({
-      it: "",
-      en: "",
-      tr: ""
+      it: "https://forms.gle/D1AHRy6UAJ5wYrb4A",
+      en: "https://forms.gle/95izM9g4Vn3FUdSb6",
+      tr: "https://forms.gle/rwPtWxGWoMkmsXam7"
     }),
     CHROME_STORE_REVIEW_URL: "",
     FIREFOX_AMO_REVIEW_URL: "",
-    GITHUB_REPO_URL: "",
-    PRIVACY_POLICY_URL: ""
+    GITHUB_REPO_URL: "https://github.com/Viroof/fednotes-collector",
+    PRIVACY_POLICY_URL: "https://viroof.github.io/fednotes-collector/privacy.html"
   });
 
   function isConfiguredUrl(url) {

@@ -2,6 +2,7 @@
   "use strict";
 
   const compat = globalThis.FEDNOTES_COMPAT;
+  const shared = globalThis.FEDNOTES_SHARED;
   const i18n = globalThis.FEDERICA_I18N;
 
   const languageSelect = document.getElementById("languageSelect");
@@ -16,6 +17,12 @@
   const importBackupBtn = document.getElementById("importBackupBtn");
   const importBackupFileInput = document.getElementById("importBackupFileInput");
   const backupStatusText = document.getElementById("backupStatusText");
+
+  const aboutCard = document.getElementById("aboutCard");
+  const aboutHeading = document.getElementById("aboutHeading");
+  const aboutHint = document.getElementById("aboutHint");
+  const optionsGithubBtn = document.getElementById("optionsGithubBtn");
+  const optionsPrivacyBtn = document.getElementById("optionsPrivacyBtn");
 
   let currentLang = "tr";
 
@@ -47,6 +54,21 @@
     backupHint.textContent = t("backupHint");
     exportBackupBtn.textContent = t("exportBackupBtn");
     importBackupBtn.textContent = t("importBackupBtn");
+
+    aboutHeading.textContent = t("aboutHeading");
+    aboutHint.textContent = t("aboutHint");
+    optionsGithubBtn.textContent = t("openGithubBtn");
+    optionsPrivacyBtn.textContent = t("openPrivacyBtn");
+  }
+
+  function updateAboutLinks() {
+    const cfg = (shared && shared.FEDNOTES_CONFIG) || {};
+    const isConfigured = (url) => Boolean(shared && shared.isConfiguredUrl(url));
+    const hasGithub = isConfigured(cfg.GITHUB_REPO_URL);
+    const hasPrivacy = isConfigured(cfg.PRIVACY_POLICY_URL);
+    optionsGithubBtn.classList.toggle("hidden", !hasGithub);
+    optionsPrivacyBtn.classList.toggle("hidden", !hasPrivacy);
+    aboutCard.classList.toggle("hidden", !hasGithub && !hasPrivacy);
   }
 
   function showBackupStatus(message, isError = false) {
@@ -176,6 +198,16 @@
     }
   });
 
+  optionsGithubBtn.addEventListener("click", () => {
+    const url = shared && shared.FEDNOTES_CONFIG && shared.FEDNOTES_CONFIG.GITHUB_REPO_URL;
+    if (shared && shared.isConfiguredUrl(url)) compat.tabsCreate({ url });
+  });
+
+  optionsPrivacyBtn.addEventListener("click", () => {
+    const url = shared && shared.FEDNOTES_CONFIG && shared.FEDNOTES_CONFIG.PRIVACY_POLICY_URL;
+    if (shared && shared.isConfiguredUrl(url)) compat.tabsCreate({ url });
+  });
+
   async function init() {
     const state = await compat.sendMessage({ type: "GET_STATE" });
     const settings = (state && state.settings) || {
@@ -188,6 +220,7 @@
     contentSelectorInput.value = settings.contentSelector || "";
     nextSelectorInput.value = settings.nextSelector || "";
     applyTranslations(languageSelect.value);
+    updateAboutLinks();
   }
 
   init();

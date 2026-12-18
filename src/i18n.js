@@ -117,6 +117,8 @@
       openStoreReviewBtn: "Mağazada Değerlendir",
       openPrivacyBtn: "Gizlilik Politikası",
       openGithubBtn: "GitHub Deposu",
+      aboutHeading: "Hakkında ve Açık Kaynak",
+      aboutHint: "FedNotes Collector (Viroof) %100 ücretsiz, reklamsız ve açık kaynaklı bir öğrenci aracıdır. Tüm kaynak kodunu GitHub'da inceleyebilirsiniz.",
       feedbackPrivacyNote: "Hiçbir ders notu, sayfa adresi veya kişisel veri otomatik olarak dışarı gönderilmez."
     },
     en: {
@@ -230,6 +232,8 @@
       openStoreReviewBtn: "Rate on Store",
       openPrivacyBtn: "Privacy Policy",
       openGithubBtn: "GitHub Repository",
+      aboutHeading: "About & Open Source",
+      aboutHint: "FedNotes Collector (Viroof) is a 100% free, ad-free, open-source student tool. Inspect the full source code on GitHub anytime.",
       feedbackPrivacyNote: "No course notes, page URLs or personal data are ever sent automatically."
     },
     it: {
@@ -343,6 +347,8 @@
       openStoreReviewBtn: "Valuta sullo Store",
       openPrivacyBtn: "Informativa sulla privacy",
       openGithubBtn: "Repository GitHub",
+      aboutHeading: "Informazioni e Open Source",
+      aboutHint: "FedNotes Collector (Viroof) è uno strumento open source creato da studenti, 100% gratuito e senza pubblicità. Puoi ispezionare tutto il codice su GitHub.",
       feedbackPrivacyNote: "Nessun appunto, indirizzo di pagina o dato personale viene mai inviato automaticamente."
     }
   };
