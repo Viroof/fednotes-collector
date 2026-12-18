@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FedNotes Collector — Settings</title>
+  <link rel="stylesheet" href="options.css" />
+</head>
+<body>
+  <main class="options-container">
+    <h1 id="optionsTitle">FedNotes Collector — Ayarlar</h1>
+
+    <section class="card">
+      <label class="field-label" for="languageSelect" id="languageLabel">Arayüz Dili</label>
+      <select id="languageSelect" class="text-input">
+        <option value="tr">Türkçe</option>
+        <option value="en">English</option>
+        <option value="it">Italiano</option>
+      </select>
+    </section>
+
+    <section class="card">
+      <h2 id="selectorsHeading">Gelişmiş CSS Seçiciler</h2>
+      <p id="selectorsHint" class="hint"></p>
+
+      <label class="field-label" for="contentSelectorInput" id="contentSelectorLabel"></label>
+      <input id="contentSelectorInput" type="text" class="text-input" />
+
+      <label class="field-label" for="nextSelectorInput" id="nextSelectorLabel"></label>
+      <input id="nextSelectorInput" type="text" class="text-input" />
+    </section>
+
+    <div class="actions">
+      <button id="saveBtn" type="button" class="btn-primary"></button>
+      <span id="savedMsg" class="saved-msg hidden" role="status"></span>
+    </div>
+
+    <section class="card">
+      <h2 id="backupHeading">Veri Yedekleme ve Taşıma (JSON)</h2>
+      <p id="backupHint" class="hint"></p>
+
+      <div class="backup-actions">
+        <button id="exportBackupBtn" type="button" class="btn-secondary"></button>
+        <button id="importBackupBtn" type="button" class="btn-secondary"></button>
+        <input
+          id="importBackupFileInput"
+          type="file"
+          accept="application/json,.json"
+          class="hidden"
+        />
+      </div>
+
+      <p id="backupStatusText" class="backup-status hidden" role="status"></p>
+    </section>
+  </main>
+
+  <script src="../compat.js"></script>
+  <script src="../i18n.js"></script>
+  <script src="../shared.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>

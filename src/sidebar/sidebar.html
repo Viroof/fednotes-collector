@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FedNotes Collector</title>
+  <link rel="stylesheet" href="sidebar.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="brand">
+      <img src="../../icons/icon-48.png" alt="FedNotes Collector" class="brand-icon" />
+      <div class="brand-text">
+        <h1 id="appTitle">FedNotes Collector</h1>
+        <p id="appSubtitle" class="subtitle">Federica Ders Notu Toplayıcı</p>
+      </div>
+    </div>
+    <button id="openOptionsBtn" type="button" class="icon-btn" title="Ayarlar" aria-label="Ayarlar">⚙️</button>
+  </header>
+
+  <nav class="tab-bar" role="tablist">
+    <button
+      id="tabNotesBtn"
+      type="button"
+      class="tab-btn active"
+      role="tab"
+      aria-selected="true"
+      aria-controls="notesTabPanel"
+    >
+      Notlar
+    </button>
+    <button
+      id="tabFeedbackBtn"
+      type="button"
+      class="tab-btn"
+      role="tab"
+      aria-selected="false"
+      aria-controls="feedbackTabPanel"
+    >
+      Geri Bildirim
+    </button>
+  </nav>
+
+  <main class="container">
+    <section id="permissionBanner" class="card permission-card hidden" role="alert">
+      <p id="permissionBannerText" class="permission-text"></p>
+      <button id="grantPermissionBtn" type="button" class="btn btn-warning btn-full">
+        Federica İznini Etkinleştir
+      </button>
+    </section>
+
+    <div id="notesTabPanel" class="tab-panel" role="tabpanel" aria-labelledby="tabNotesBtn">
+      <section class="card control-card">
+        <div id="targetModeGroup" class="target-group hidden">
+          <label id="targetModeLabel" class="field-label" for="targetModeSelect">Toplama Hedefi</label>
+          <select id="targetModeSelect" class="text-input">
+            <option value="new">Yeni Not Oluştur</option>
+            <option value="append">Kayıtlı Nota Devam Et</option>
+          </select>
+          <select id="resumeCourseSelect" class="text-input hidden"></select>
+        </div>
+
+        <div id="newCourseTitleGroup">
+          <label id="courseTitleLabel" class="field-label" for="courseTitleInput">Ünite / Not Adı (İsteğe bağlı)</label>
+          <input
+            id="courseTitleInput"
+            type="text"
+            class="text-input"
+            placeholder="Örn: Veri Bilimi - Ünite 1"
+          />
+        </div>
+
+        <div class="button-row">
+          <button id="startBtn" type="button" class="btn btn-primary">Otomatik Topla (Next)</button>
+          <button id="stopBtn" type="button" class="btn btn-danger hidden">Durdur</button>
+        </div>
+
+        <button id="singleBtn" type="button" class="btn btn-secondary btn-full">
+          Sadece Bu Sayfayı Ekle
+        </button>
+
+        <div id="statusBox" class="status-box">
+          <div class="status-row">
+            <span id="statusDot" class="status-dot"></span>
+            <span id="statusText" class="status-text">Hazır</span>
+            <span id="pageCountBadge" class="page-badge hidden">0</span>
+          </div>
+          <div id="progressTrack" class="progress-track hidden">
+            <div class="progress-bar"></div>
+          </div>
+        </div>
+        <p id="errorText" class="error-text hidden" role="alert"></p>
+      </section>
+
+      <section class="card notes-card">
+        <div class="section-header">
+          <h2 id="savedNotesTitle">Kayıtlı Notlar</h2>
+          <button id="clearAllBtn" type="button" class="btn-link danger-link hidden">Tümünü Sil</button>
+        </div>
+
+        <div id="searchBoxGroup" class="search-group hidden">
+          <input
+            id="searchNotesInput"
+            type="search"
+            class="text-input search-input"
+            placeholder="Kurs, ders, ünite veya metin ara..."
+            autocomplete="off"
+          />
+        </div>
+
+        <div id="emptyState" class="empty-state"></div>
+        <div id="noSearchResults" class="empty-state hidden"></div>
+        <div id="courseTree" class="course-tree"></div>
+      </section>
+
+      <section id="viewerSection" class="card viewer-card hidden">
+        <div class="section-header">
+          <h2 id="viewerTitle" class="viewer-title">Not Önizleme</h2>
+          <button id="deleteCourseBtn" type="button" class="btn-link danger-link">Notu Sil</button>
+        </div>
+        <div id="viewerMeta" class="viewer-meta"></div>
+
+        <div class="meta-editor">
+          <div class="meta-editor-grid">
+            <div class="meta-field">
+              <label id="editCourseNameLabel" class="mini-label" for="editCourseNameInput">Kurs Adı</label>
+              <input id="editCourseNameInput" type="text" class="text-input text-input-compact" />
+            </div>
+            <div class="meta-field">
+              <label id="editLessonTitleLabel" class="mini-label" for="editLessonTitleInput">Ders Adı</label>
+              <input id="editLessonTitleInput" type="text" class="text-input text-input-compact" />
+            </div>
+          </div>
+          <div class="meta-editor-actions">
+            <button id="saveMetaBtn" type="button" class="btn btn-secondary btn-small">Klasörü Kaydet</button>
+            <span id="metaSavedMsg" class="saved-inline hidden" role="status"></span>
+          </div>
+        </div>
+
+        <div class="prompt-group">
+          <label id="studyPromptLabel" class="mini-label" for="studyPromptSelect">Çalışma Promptu</label>
+          <select id="studyPromptSelect" class="text-input text-input-compact">
+            <option value="none">Prompt Yok (Yalnızca Notlar)</option>
+            <option value="summary">Özet Çıkar</option>
+            <option value="exam">Sınav Soruları Üret</option>
+            <option value="flashcards">Kavram Kartları Hazırla</option>
+          </select>
+        </div>
+
+        <div class="export-actions">
+          <div class="button-row">
+            <button id="copyBtn" type="button" class="btn btn-success btn-full">Tüm Markdown'ı Kopyala</button>
+          </div>
+          <div class="button-row">
+            <button id="copyNotionBtn" type="button" class="btn btn-secondary btn-half">Notion Kopyala</button>
+            <button id="downloadNotebookLmBtn" type="button" class="btn btn-secondary btn-half">NotebookLM (.md)</button>
+          </div>
+          <div class="button-row">
+            <button id="exportDocxBtn" type="button" class="btn btn-secondary btn-half">DOCX İndir</button>
+            <button id="exportPdfBtn" type="button" class="btn btn-secondary btn-half">PDF Kaydet</button>
+          </div>
+        </div>
+
+        <div class="editor-toolbar">
+          <span id="editorHint" class="editor-hint"></span>
+          <button id="resetMarkdownBtn" type="button" class="btn-link hidden">Orijinale Sıfırla</button>
+        </div>
+        <textarea id="markdownPreview" class="markdown-box" spellcheck="false"></textarea>
+
+        <div id="imagesSection" class="images-section hidden">
+          <h3 id="imagesTitle" class="images-title">Dersteki Görseller</h3>
+          <p id="imagesHint" class="images-hint"></p>
+          <ul id="imagesList" class="images-list"></ul>
+        </div>
+      </section>
+    </div>
+
+    <div id="feedbackTabPanel" class="tab-panel hidden" role="tabpanel" aria-labelledby="tabFeedbackBtn">
+      <section class="card feedback-card">
+        <h2 id="feedbackHeading" class="feedback-heading">Geri Bildirim ve Destek</h2>
+        <p id="feedbackIntro" class="feedback-intro"></p>
+
+        <div class="checklist-box">
+          <p id="feedbackChecklistTitle" class="checklist-title"></p>
+          <ul class="checklist-list">
+            <li id="feedbackChecklist1"></li>
+            <li id="feedbackChecklist2"></li>
+            <li id="feedbackChecklist3"></li>
+          </ul>
+        </div>
+
+        <div class="feedback-diag">
+          <button id="copyDiagBtn" type="button" class="btn btn-primary btn-full">
+            Teknik Bilgiyi Kopyala
+          </button>
+          <div id="diagFallbackGroup" class="diag-fallback hidden">
+            <label id="diagFallbackLabel" class="mini-label" for="diagFallbackBox"></label>
+            <textarea id="diagFallbackBox" class="diag-textarea" rows="2" readonly></textarea>
+          </div>
+        </div>
+
+        <div id="feedbackLinksGroup" class="feedback-links">
+          <button id="openFeedbackFormBtn" type="button" class="btn btn-secondary btn-full hidden">
+            Geri Bildirim Formunu Aç
+          </button>
+          <button id="openStoreReviewBtn" type="button" class="btn btn-secondary btn-full hidden">
+            Mağazada Değerlendir
+          </button>
+          <button id="openPrivacyBtn" type="button" class="btn btn-secondary btn-full hidden">
+            Gizlilik Politikası
+          </button>
+          <button id="openGithubBtn" type="button" class="btn btn-secondary btn-full hidden">
+            GitHub Deposu
+          </button>
+        </div>
+
+        <p id="feedbackPrivacyNote" class="privacy-note"></p>
+      </section>
+    </div>
+  </main>
+
+  <script src="../compat.js"></script>
+  <script src="../i18n.js"></script>
+  <script src="../shared.js"></script>
+  <script src="../export/exporter.js"></script>
+  <script src="sidebar.js"></script>
+</body>
+</html>

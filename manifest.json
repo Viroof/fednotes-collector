@@ -1,0 +1,71 @@
+{
+  "manifest_version": 3,
+  "name": "FedNotes Collector",
+  "version": "2.0.0",
+  "description": "Federica ders kitaplarını yerel cihazda Markdown, Notion, NotebookLM, DOCX ve PDF olarak toplayın; sıfır takip, %100 ücretsiz.",
+  "icons": {
+    "16": "icons/icon-16.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
+  "permissions": [
+    "storage",
+    "unlimitedStorage",
+    "scripting",
+    "alarms",
+    "clipboardWrite"
+  ],
+  "host_permissions": [
+    "*://*.federica.eu/*"
+  ],
+  "options_ui": {
+    "page": "src/options/options.html",
+    "open_in_tab": false
+  },
+  "background": {
+    "scripts": [
+      "src/compat.js",
+      "src/shared.js",
+      "src/background.js"
+    ]
+  },
+  "action": {
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "48": "icons/icon-48.png",
+      "128": "icons/icon-128.png"
+    },
+    "default_title": "FedNotes Collector"
+  },
+  "sidebar_action": {
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "48": "icons/icon-48.png",
+      "128": "icons/icon-128.png"
+    },
+    "default_title": "FedNotes Collector",
+    "default_panel": "src/sidebar/sidebar.html"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "*://*.federica.eu/*"
+      ],
+      "js": [
+        "src/content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "fednotes-collector@fednotes.app",
+      "strict_min_version": "140.0",
+      "data_collection_permissions": {
+        "required": [
+          "none"
+        ]
+      }
+    }
+  }
+}
