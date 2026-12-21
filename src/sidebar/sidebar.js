@@ -298,7 +298,25 @@
     }
   }
 
+  function isFedericaImageUrl(url) {
+    if (shared && typeof shared.isFedericaUrl === "function") {
+      return shared.isFedericaUrl(url);
+    }
+    if (typeof url !== "string") return false;
+    try {
+      const parsed = new URL(url.trim());
+      if (parsed.protocol !== "https:" && parsed.protocol !== "http:") return false;
+      const host = parsed.hostname.toLowerCase();
+      return host === "federica.eu" || host.endsWith(".federica.eu");
+    } catch {
+      return false;
+    }
+  }
+
   async function fetchImageAsPngBlob(url) {
+    if (!isFedericaImageUrl(url)) {
+      throw new Error("Non-Federica image URL blocked");
+    }
     const response = await fetch(url, { credentials: "include" });
     if (!response.ok) {
       throw new Error(`HTTP ${response.status}`);
@@ -340,18 +358,21 @@
       const li = document.createElement("li");
       li.className = "image-item";
 
+      const isAllowedFedericaImg = isFedericaImageUrl(img.src);
       const thumb = document.createElement("img");
       thumb.className = "image-thumb";
       thumb.alt = img.alt;
-      fetch(img.src, { credentials: "include" })
-        .then((res) => (res.ok ? res.blob() : null))
-        .then((blob) => {
-          if (!blob || myGen !== imageRenderGen) return;
-          const objUrl = URL.createObjectURL(blob);
-          activeObjectUrls.push(objUrl);
-          thumb.src = objUrl;
-        })
-        .catch(() => {});
+      if (isAllowedFedericaImg) {
+        fetch(img.src, { credentials: "include" })
+          .then((res) => (res.ok ? res.blob() : null))
+          .then((blob) => {
+            if (!blob || myGen !== imageRenderGen) return;
+            const objUrl = URL.createObjectURL(blob);
+            activeObjectUrls.push(objUrl);
+            thumb.src = objUrl;
+          })
+          .catch(() => {});
+      }
 
       const info = document.createElement("div");
       info.className = "image-info";
@@ -368,18 +389,22 @@
       copyImgBtn.type = "button";
       copyImgBtn.className = "btn btn-secondary btn-small";
       copyImgBtn.textContent = t("copyImageBtn");
-      copyImgBtn.addEventListener("click", async () => {
-        try {
-          const pngBlob = await fetchImageAsPngBlob(img.src);
-          await navigator.clipboard.write([new ClipboardItem({ "image/png": pngBlob })]);
-          copyImgBtn.textContent = t("imageCopiedBtn");
-        } catch {
-          copyImgBtn.textContent = t("imageCopyFailedBtn");
-        }
-        setTimeout(() => {
-          copyImgBtn.textContent = t("copyImageBtn");
-        }, 1800);
-      });
+      if (!isAllowedFedericaImg) {
+        copyImgBtn.disabled = true;
+      } else {
+        copyImgBtn.addEventListener("click", async () => {
+          try {
+            const pngBlob = await fetchImageAsPngBlob(img.src);
+            await navigator.clipboard.write([new ClipboardItem({ "image/png": pngBlob })]);
+            copyImgBtn.textContent = t("imageCopiedBtn");
+          } catch {
+            copyImgBtn.textContent = t("imageCopyFailedBtn");
+          }
+          setTimeout(() => {
+            copyImgBtn.textContent = t("copyImageBtn");
+          }, 1800);
+        });
+      }
 
       const openImgBtn = document.createElement("button");
       openImgBtn.type = "button";

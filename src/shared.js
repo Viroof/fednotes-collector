@@ -22,6 +22,18 @@
     return typeof url === "string" && /^https?:\/\//i.test(url.trim());
   }
 
+  function isFedericaUrl(url) {
+    if (typeof url !== "string") return false;
+    try {
+      const parsed = new URL(url.trim());
+      if (parsed.protocol !== "https:" && parsed.protocol !== "http:") return false;
+      const host = parsed.hostname.toLowerCase();
+      return host === "federica.eu" || host.endsWith(".federica.eu");
+    } catch {
+      return false;
+    }
+  }
+
   function normalizeLanguage(lang) {
     if (lang === "it") return "it";
     if (lang === "en") return "en";
@@ -141,6 +153,7 @@
   const shared = {
     FEDNOTES_CONFIG,
     isConfiguredUrl,
+    isFedericaUrl,
     normalizeLanguage,
     getFeedbackFormUrl,
     STUDY_PROMPTS,

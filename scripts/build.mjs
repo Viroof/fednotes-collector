@@ -632,6 +632,39 @@ function validateManifestAndWorkspace(repoRoot, manifestPath) {
     );
   }
 
+  // 3b. Validate _locales messages when default_locale is configured
+  if (manifest.default_locale !== undefined) {
+    if (typeof manifest.default_locale !== "string" || manifest.default_locale.trim().length === 0) {
+      errors.push("manifest.default_locale must be a non-empty string");
+    } else {
+      for (const locale of ["en", "it", "tr"]) {
+        const relMessages = `_locales/${locale}/messages.json`;
+        const absMessages = path.join(repoRoot, relMessages);
+        if (!fs.existsSync(absMessages) || !fs.statSync(absMessages).isFile()) {
+          errors.push(`Required locale file missing: ${relMessages}`);
+          continue;
+        }
+        try {
+          const messages = JSON.parse(fs.readFileSync(absMessages, "utf8"));
+          const appName = messages?.appName?.message;
+          const appDesc = messages?.appDesc?.message;
+          if (typeof appName !== "string" || appName.trim().length === 0) {
+            errors.push(`${relMessages}: appName.message must be a non-empty string`);
+          }
+          if (typeof appDesc !== "string" || appDesc.trim().length === 0) {
+            errors.push(`${relMessages}: appDesc.message must be a non-empty string`);
+          } else if (appDesc.length > 132) {
+            errors.push(
+              `${relMessages}: appDesc.message exceeds 132-character store limit (${appDesc.length} chars)`
+            );
+          }
+        } catch (err) {
+          errors.push(`Failed to parse locale file ${relMessages}: ${err.message}`);
+        }
+      }
+    }
+  }
+
   // 4. Firefox gecko strict_min_version === "140.0"
   const gecko = manifest.browser_specific_settings?.gecko;
   if (gecko?.strict_min_version !== "140.0") {
@@ -751,10 +784,11 @@ function assertArchiveClean(archivePath, targetLabel) {
       throw new Error(`${targetLabel} archive contains excluded directory entry: ${entry}`);
     }
 
-    // Strict allowlist check: only manifest.json, icons/icon-{16,48,128}.png, and src/**
+    // Strict allowlist check: only manifest.json, icons/icon-{16,48,128}.png, _locales/**, and src/**
     const isAllowed =
       entry === "manifest.json" ||
       REQUIRED_ICON_PATHS.includes(entry) ||
+      entry.startsWith("_locales/") ||
       entry.startsWith("src/");
     if (!isAllowed) {
       throw new Error(`${targetLabel} archive contains unexpected entry outside allowlist: ${entry}`);
@@ -777,6 +811,19 @@ function copyPackageFiles(repoRoot, targetDir, manifestContent) {
     fs.mkdirSync(path.dirname(dstPath), { recursive: true });
     fs.copyFileSync(srcPath, dstPath);
     copiedFiles.push(relIcon);
+  }
+
+  // Copy _locales/** when present (Chrome & Firefox WebExtension localization)
+  const localesDir = path.join(repoRoot, "_locales");
+  if (fs.existsSync(localesDir) && fs.statSync(localesDir).isDirectory()) {
+    const localeFiles = walkFiles(localesDir, repoRoot);
+    for (const relFile of localeFiles) {
+      const srcPath = path.join(repoRoot, relFile);
+      const dstPath = path.join(targetDir, relFile);
+      fs.mkdirSync(path.dirname(dstPath), { recursive: true });
+      fs.copyFileSync(srcPath, dstPath);
+      copiedFiles.push(relFile);
+    }
   }
 
   // Copy src/** (excluding dotfiles/.DS_Store)

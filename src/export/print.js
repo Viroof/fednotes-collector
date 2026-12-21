@@ -193,12 +193,27 @@
     return nodes;
   }
 
+  function isFedericaImageUrl(src) {
+    if (globalThis.FEDNOTES_SHARED && typeof globalThis.FEDNOTES_SHARED.isFedericaUrl === "function") {
+      return globalThis.FEDNOTES_SHARED.isFedericaUrl(src);
+    }
+    if (typeof src !== "string") return false;
+    try {
+      const parsed = new URL(src.trim());
+      if (parsed.protocol !== "https:" && parsed.protocol !== "http:") return false;
+      const host = parsed.hostname.toLowerCase();
+      return host === "federica.eu" || host.endsWith(".federica.eu");
+    } catch {
+      return false;
+    }
+  }
+
   async function loadAuthenticatedImages(contentEl) {
     const imgs = Array.from(contentEl.querySelectorAll("img[data-auth-src]"));
     await Promise.all(
       imgs.map(async (img) => {
         const src = img.getAttribute("data-auth-src");
-        if (!src) return;
+        if (!src || !isFedericaImageUrl(src)) return;
         try {
           const res = await fetch(src, { credentials: "include" });
           if (!res.ok) return;
