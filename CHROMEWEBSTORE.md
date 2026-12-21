@@ -41,7 +41,7 @@ Bu doküman, **FedNotes Collector v2.0.0** eklentisini **Google Chrome Web Store
     Sayfa sayfa kopyalamayı bırak: Federica ünitelerini tek tıkla NotebookLM, Notion veya PDF notuna çevir. Ücretsiz ve yerel.
     ```
 
-### Uzun Açıklama — English (Chrome Web Store / Firefox AMO Ana Liste)
+### Uzun Açıklama — English (CWS / AMO İngilizce Sekmesi — `Federica` 4 kez, ham URL yok)
 
 ```text
 Stop clicking Next and copy-pasting page by page on Federica.
@@ -51,12 +51,12 @@ Built by a student (Viroof) — 100% free, ad-free, and open source.
 
 What it does for you:
 • Saves 10–15 minutes of manual copy-pasting per unit: automatically moves through text pages, skips video-only pages without stalling, and stops cleanly at the end.
-• 3-Level Folder Tree & Instant Search: Notes are automatically organized by Course > Lesson > Unit. Filter across all saved courses, lessons, units, and note text instantly.
+• 3-Level Folder Tree & Instant Search: Notes are organized by Course > Lesson > Unit. Filter across all saved courses, lessons, units, and note text instantly.
 • Preserves Accordions & Flags Interactive Activities: Collapsed accordion panels and tabs are extracted with their headings and text intact. Interactive exercises (matching, drag-and-drop, quizzes) are clearly marked with a clickable 🧩 callout linking straight back to the lesson.
 • Ready for Every Study Workflow:
   – Copy All Markdown: Copy full formatted notes directly to your clipboard.
-  – Copy for Notion & Download for NotebookLM (.md): Automatically removes login-broken Federica image links so notes import cleanly into Notion and NotebookLM.
-  – Word (DOCX) & Printable PDF with Images: Generate offline documents with proper tables, nested lists, and embedded course images.
+  – Copy for Notion & Download for NotebookLM (.md): Automatically removes login-broken course image links so notes import cleanly.
+  – Word (DOCX) & Printable PDF: Export structured Word documents (headings, tables, nested lists) or printable PDFs with embedded course images.
   – One-Click PNG Image Copy: Copy course diagrams and illustrations straight from the image gallery.
 • Built-In Study Prompts (EN / IT / TR): Prepend ready-to-use prompts (Summary, Exam Questions, Flashcards) to your copied or downloaded notes.
 • JSON Backup & Transfer: Back up all your notes locally and move them seamlessly between Chrome and Firefox.
@@ -64,26 +64,26 @@ What it does for you:
 Zero-Risk Privacy Guarantee:
 • Works ONLY on federica.eu pages — never sees your other tabs, emails, or browsing history.
 • Zero servers, zero tracking, zero ads, no account required — your notes stay strictly on your own device.
-• Full source code open for inspection on GitHub: https://github.com/Viroof/fednotes-collector
+• Full source code is open on GitHub (see the Website link).
 
 Unofficial student-built tool — not affiliated with Federica Web Learning.
 ```
 
-### Descrizione Lunga — Italiano
+### Descrizione Lunga — Italiano (CWS / AMO İtalyanca Sekmesi — `Federica` 4 kez, ham URL yok)
 
 ```text
 Basta cliccare "Avanti" e copiare pagina per pagina su Federica.
-FedNotes Collector trasforma un'intera unità didattica di Federica Web Learning in appunti ordinati per NotebookLM, Notion, Word (DOCX) o PDF stampabile con immagini in un solo clic.
+FedNotes Collector trasforma un'intera unità didattica Federica Web Learning in appunti ordinati per NotebookLM, Notion, Word (DOCX) o PDF stampabile con immagini in un solo clic.
 
 Creato da uno studente (Viroof) — 100% gratuito, senza pubblicità e open source.
 
 Cosa fa per te:
-• Risparmia 10–15 minuti di copia-incolla manuale per ogni unità: legge automaticamente le pagine di testo, salta senza bloccarsi le pagine solo video e si ferma in modo pulito alla fine.
-• Struttura a cartelle in 3 livelli e ricerca istantanea: gli appunti vengono organizzati automaticamente per Corso > Lezione > Unità.
-• Conserva fisarmoniche/schede e segnala le attività interattive: i pannelli espandibili vengono inclusi con titoli e testo completi, mentre esercizi e quiz ricevono un box 🧩 con link diretto alla lezione su Federica.
+• Risparmia 10–15 minuti di copia-incolla manuale per ogni unità: legge automaticamente le pagine di testo, salta senza bloccarsi le pagine solo video e si ferma alla fine.
+• Struttura a cartelle in 3 livelli e ricerca istantanea: gli appunti vengono organizzati per Corso > Lezione > Unità.
+• Conserva fisarmoniche/schede e segnala le attività interattive: i pannelli espandibili vengono inclusi con titoli e testo completi, mentre esercizi e quiz ricevono un box 🧩 con link diretto alla lezione.
 • Pronto per ogni strumento di studio:
   – Copia Markdown completo, Copia per Notion e NotebookLM (.md) senza link immagine interrotti.
-  – Word (DOCX) e PDF stampabile con immagini, tabelle ed elenchi annidati.
+  – Word (DOCX) strutturato (titoli, tabelle ed elenchi annidati) e PDF stampabile con immagini del corso.
   – Copia PNG con un clic per diagrammi e figure del corso.
 • Prompt di studio integrati (IT / EN / TR): Riassunto, Domande d'esame e Flashcard pronti in cima agli appunti.
 • Backup JSON locale tra Chrome e Firefox.
@@ -91,12 +91,12 @@ Cosa fa per te:
 Garanzia Zero Rischi sulla Privacy:
 • Funziona SOLO sulle pagine federica.eu — non accede mai ad altre schede, email o cronologia.
 • Nessun server, nessun tracciamento, nessuna pubblicità e nessun account richiesto.
-• Codice sorgente verificabile su GitHub: https://github.com/Viroof/fednotes-collector
+• Codice sorgente verificabile su GitHub (vedi link Sito web).
 
 Strumento indipendente creato da studenti — non affiliato a Federica Web Learning.
 ```
 
-### Uzun Açıklama — Türkçe
+### Uzun Açıklama — Türkçe (CWS / AMO Türkçe Sekmesi — `Federica` 4 kez, ham URL yok)
 
 ```text
 Onlarca kez "Seç → Kopyala → İleri" yapmak yerine 1 tıkla tüm Federica ünitesini NotebookLM, Notion, Word (DOCX) veya görselli PDF notuna çevirin.
@@ -109,7 +109,7 @@ Neler Kazandırır?
 • Gizli Bölümleri ve İnteraktif Etkinlikleri Kaçırmayın: Akordeon ve sekmelerdeki gizli metinler korunur; quiz ve sürükle-bırak etkinliklerinin yerine derse doğrudan dönen tıklanabilir bağlantı kutusu (🧩) eklenir.
 • Her Çalışma Aracına Hazır Çıktı:
   – Tüm Markdown'ı Kopyala, Notion Kopyala ve NotebookLM (.md) (oturum hatası veren görsel linklerinden arındırılmış).
-  – Word (DOCX) ve Görselli PDF çıktısı.
+  – Yapılandırılmış Word (DOCX) (başlıklar, tablolar, iç içe listeler) ve gömülü görselli PDF çıktısı.
   – Görsel galerisinden tek tıkla PNG kopyalama.
 • Hazır Çalışma Promptları (EN / IT / TR): Özet Çıkar, Sınav Soruları Üret ve Kavram Kartları Hazırla şablonları.
 • JSON Yedekleme ve Taşıma: Notları cihazınıza yedekleyin ve Chrome/Firefox arasında taşıyın.
@@ -117,7 +117,7 @@ Neler Kazandırır?
 3 Maddelik Sıfır Risk Garantisi:
 • Yalnızca federica.eu sayfalarında çalışır — diğer sekmelerinizi, e-postalarınızı veya tarama geçmişinizi görmez.
 • Sunucu, analiz, reklam veya hesap zorunluluğu yoktur; tüm notlar yalnızca kendi cihazınızda kalır.
-• Açık kaynak kodları GitHub'da incelenebilir: https://github.com/Viroof/fednotes-collector
+• Açık kaynak kodları GitHub'da incelenebilir (Web sitesi bağlantısına bakın).
 
 Resmi olmayan bağımsız öğrenci aracıdır — Federica Web Learning ile resmi bir bağı yoktur.
 ```
@@ -145,11 +145,11 @@ Chrome Web Store **Privacy > Permission justification** alanları için her izin
 
 | İzin | Chrome Web Store Gerekçesi (EN — Forma Yapıştırmak İçin) | Türkçe Açıklama |
 | :--- | :--- | :--- |
-| **`storage`** | Used strictly to store the user's collected course notes, UI language preference, optional custom selectors, and temporary crawl state locally on the user's device (`storage.local` and `storage.session`). Cloud sync (`storage.sync`) is not used. | Toplanan ders notlarını, dil ve özel seçici ayarlarını ve geçici tarama durumunu yalnızca yerel cihazda (`storage.local` / `storage.session`) saklamak için kullanılır. |
+| **`storage`** | Used strictly to store the user's collected course notes (text, Federica section URLs, course image URLs), UI language preference, optional custom selectors, temporary crawl state, and a transient `printPayload` key (deleted immediately once the local PDF preview renders) locally on the user's device (`storage.local` and `storage.session`). Cloud sync (`storage.sync`) is not used. | Toplanan ders notlarını, dil ve özel seçici ayarlarını, geçici tarama durumunu ve yerel PDF önizleme sonrası anında silinen `printPayload` anahtarını yalnızca yerel cihazda (`storage.local` / `storage.session`) saklamak için kullanılır. |
 | **`unlimitedStorage`** | Students collect dozens of multi-unit courses containing long written notes over a semester. `unlimitedStorage` prevents hitting Chrome's default 10 MB local storage limit so users never lose notes while studying. | Öğrencilerin dönem boyunca biriktirdiği çok sayıda ders notunun Chrome'un 10 MB yerel depolama sınırına takılmasını ve veri kaybını önler. |
-| **`scripting`** | Used to inject the bundled local content script (`src/content.js`) into the active `federica.eu` course tab on demand when the user clicks Collect on a tab that was already open prior to extension installation or reload. No remote scripts are ever injected. | Eklenti yüklenmeden önce zaten açık olan `federica.eu` sekmelerinde kullanıcı toplama başlattığında yerel içerik betiğini (`src/content.js`) isteğe bağlı enjekte etmek için kullanılır. |
+| **`scripting`** | Used to inject only the bundled local content script (`src/content.js`) into the top frame (`frameIds: [0]`) of the active `federica.eu` course tab on demand when the user clicks Collect on a tab that was already open prior to extension installation or reload. No remote scripts or extra files are injected. | Eklenti yüklenmeden önce zaten açık olan `federica.eu` sekmelerinde kullanıcı toplama başlattığında yalnızca yerel içerik betiğini (`src/content.js`) üst çerçeveye (`frameIds: [0]`) eklemek için kullanılır. |
 | **`alarms`** | Used as a 30-second watchdog timer during multi-page unit collection so the MV3 service worker reliably recovers or stops cleanly if a Federica page stalls or fails to finish loading. | Çok sayfalı ünite toplama sırasında bir Federica sayfası yüklenirken donarsa arka plan yöneticisinin 30 saniye içinde güvenli biçimde toparlanması veya durması için kullanılır. |
-| **`clipboardWrite`** | Triggered exclusively on user button clicks to copy notes as Markdown or Notion-ready text, copy course images from the gallery as PNG images (`ClipboardItem`), and copy non-personal diagnostic version info (`FedNotes Collector v2.0.0 \| Browser \| Language`) in the Feedback tab. | Yalnızca kullanıcı ilgili kopyalama butonuna tıkladığında Markdown/Notion metnini, görsel galerisinden PNG resmi ve Geri Bildirim sekmesindeki kişisel veri içermeyen sürüm bilgisini panoya kopyalamak için kullanılır. |
+| **`clipboardWrite`** | Required because copying authenticated course images as PNG (`ClipboardItem`) first performs an asynchronous image fetch and canvas PNG conversion (`fetchImageAsPngBlob`), and copying edited notes first flushes pending local edits asynchronously (`flushPendingEdit`) — operations that can outlast Chrome's transient user activation window in the side panel. Also copies non-personal diagnostic version info (`FedNotes Collector v2.0.0 \| Browser \| Language`) in the Feedback tab on click. | PNG kopyalama öncesinde asenkron görsel indirme + canvas dönüştürme ve not kopyalama öncesinde asenkron kaydetme işlemi Chrome'un kısa kullanıcı etkileşim süresini aşabildiği için gereklidir; yalnızca buton tıklamasıyla çalışır. |
 | **`sidePanel`** *(yalnızca Chrome)* | Displays the extension's note tree, search bar, export controls, and image gallery in Chrome's native side panel so students can keep their notes open while switching tabs to paste into Notion or NotebookLM. | Eklenti arayüzünü Chrome'un yerel yan panelinde göstermek ve kullanıcı Notion veya NotebookLM sekmesine geçtiğinde panelin açık kalmasını sağlamak için kullanılır. |
 | **Host Permission: `*://*.federica.eu/*`** | Required solely to extract written lesson content, course hierarchy, and session-authenticated course images (`pluginfile.php`) from Federica Web Learning pages when the user initiates collection, PNG image copy, or local PDF export. No other websites are accessed. | Yalnızca kullanıcının başlattığı not toplama, PNG görsel kopyalama ve yerel PDF yazdırma işlemlerinde `federica.eu` sayfalarındaki yazılı içeriği, ders hiyerarşisini ve oturumlu ders görsellerini okumak için kullanılır. |
 
@@ -163,21 +163,24 @@ Chrome Web Store **Privacy > Are you using remote code?**:
 
 ---
 
-## 5. Veri Kullanımı Beyan Tablosu (Chrome Web Store — "No Data Collected")
+## 5. Veri Kullanımı Beyan Tablosu (Chrome Web Store — `Website content` Kararı)
 
-Chrome Web Store **Privacy > Data usage** bölümünde tüm veri kategorileri işaretsiz (**Hayır / No**) bırakılır:
+Chrome Web Store, *yalnızca cihazınızda yerel işlenen* web sayfası içeriğinin dahi beyan edilmesini isteyebilir. `docs/privacy.html` artık yerel okuma/saklama işlemini açıkça anlattığı için iki seçenek de tutarlıdır:
+
+*   **Önerilen (En Düşük Red Riski):** **Data usage** altında yalnızca **`Website content`** kutusunu işaretleyin (diğer 8 kategori boş). Notion/Obsidian Web Clipper gibi yerel not eklentilerinin standardıdır.
+*   **Alternatif:** Tüm 9 kategoriyi işaretsiz bırakırsanız, **Test instructions** kutusunda *"Zero bytes leave the user's device; Federica course text is read and stored strictly locally in `chrome.storage.local`"* notunu mutlaka ekleyin.
 
 | Veri Kategorisi (Chrome Web Store) | Toplanıyor mu? | Açıklama |
 | :--- | :---: | :--- |
 | Personally identifiable information (Ad, e-posta, hesap kimliği vb.) | **No** | Hiçbir kişisel kimlik verisi okunmaz, toplanmaz veya iletilmez. |
 | Health information | **No** | Toplanmaz. |
 | Financial and payment information | **No** | Eklenti %100 ücretsizdir; ödeme veya abonelik yoktur. |
-| Authentication information (Şifre, çerez, oturum anahtarı vb.) | **No** | Giriş bilgileri okunmaz veya saklanmaz; görseller tarayıcının kendi oturumuyla doğrudan `federica.eu`'dan yerelde çekilir. |
+| Authentication information (Şifre, çerez, oturum anahtarı vb.) | **No** | Giriş bilgileri okunmaz veya saklanmaz; görseller yalnızca `*.federica.eu` adreslerinden tarayıcının kendi oturumuyla yerelde çekilir. |
 | Personal communications | **No** | Toplanmaz. |
 | Location | **No** | Toplanmaz. |
-| Web history | **No** | Genel `tabs` izni yoktur; tarama geçmişi izlenmez veya gönderilmez. |
+| Web history | **No** | Genel `tabs` veya `history` izni yoktur; tarama geçmişi izlenmez veya gönderilmez. |
 | User activity (Tıklama, kaydırma, telemetri vb.) | **No** | Analitik veya kullanım izleme kodu yoktur. |
-| Website content (Ders metinleri, görseller vb. sunucuya iletim) | **No** | Ders notları yalnızca kullanıcının kendi cihazındaki yerel depolamada kalır; hiçbir sunucuya gönderilmez. |
+| Website content (Ders metinleri, görseller vb.) | **Yerel İşleme (İşaretleme Önerilir)** | Ders metinleri ve bağlantılar yalnızca cihaz içi `chrome.storage.local` alanına kaydedilir; hiçbir sunucuya gönderilmez. |
 
 **Chrome Limited Use Sertifikasyon Kutucukları (3'ü de işaretlenir):**
 *   [x] I do not sell or transfer user data to third parties, outside of the approved use cases.
@@ -185,6 +188,29 @@ Chrome Web Store **Privacy > Data usage** bölümünde tüm veri kategorileri i�
 *   [x] I do not use or transfer user data to determine creditworthiness or for lending purposes.
 
 **Privacy Policy URL:** `https://viroof.github.io/fednotes-collector/privacy.html`
+
+---
+
+## 5B. İncelemeci Test Talimatları (Chrome Web Store — Test Instructions)
+
+```text
+This extension has no login of its own, and operates exclusively on Federica Web Learning (*.federica.eu/*) Moodle Book course pages. Zero bytes leave the user's device; all collected notes are stored strictly locally in chrome.storage.local.
+
+How to test live extraction:
+1. Open https://lms.federica.eu and sign in with a free Federica student account (or use the dedicated throwaway reviewer test account below if provided).
+   [Optional — replace or remove this line before submitting:]
+   Reviewer test email: <FREE_THROW_AWAY_FEDERICA_EMAIL>
+   Reviewer test password: <FREE_THROW_AWAY_FEDERICA_PASSWORD>
+   Sample unit URL: <DIRECT_MOD_BOOK_UNIT_URL>
+2. Open any free MOOC course unit (URL matching /mod/book/view.php?id=...&chapterid=...).
+3. Click the FedNotes Collector icon in the toolbar to open the side panel.
+4. Click "Auto Collect (Next)" to collect the unit automatically (skips video-only pages and stops at the end) or "Add Current Page Only" for one chapter.
+5. Select the saved unit in the Course > Lesson > Unit folder tree to test Search, Study Prompts, Copy All Markdown, Copy for Notion, NotebookLM (.md), Download DOCX (structured headings/tables/lists), Save as PDF (with embedded *.federica.eu images), and one-click PNG image copy.
+
+Alternative offline preview (without logging in to Federica):
+- Open the Options page (gear icon) and import a sample FedNotes JSON backup to inspect the folder tree, search, markdown editor, DOCX/PDF export, and feedback tab.
+- A short silent demo walkthrough is also linked as the store listing's YouTube video.
+```
 
 ---
 
@@ -204,13 +230,14 @@ Chrome Web Store **Privacy > Data usage** bölümünde tüm veri kategorileri i�
 *   **Ekran Görüntüleri:** **1280×800 px** (PNG veya alfa kanalsız 24-bit JPEG; Chrome Web Store en az 1, en fazla 5 adet kabul eder).
 *   **Gizlilik Kontrolü:** Ekran görüntülerinde gerçek öğrenci adı, e-posta adresi, öğrenci numarası veya kişisel tarayıcı yer imleri görünmediğinden emin olun (temiz bir tarayıcı profili kullanın).
 
-Önerilen 5 ekran görüntüsü:
-- [ ] **1. Ana Görünüm ve 3 Katmanlı Klasör Ağacı (1280×800):** Sol tarafta açık bir Federica ders sayfası, sağ tarafta `Kurs > Ders > Ünite` klasör ağacı, `🎬` / `🧩` rozetleri ve arama çubuğu.
-- [ ] **2. Otomatik Toplama ve Kaymasız Vurgu (1280×800):** Ders metni etrafında mavi tarama çerçevesi görünürken yan panelde aktif toplama durumu ve ilerleme rozeti.
-- [ ] **3. Dışa Aktarım Seçenekleri ve Çalışma Promptları (1280×800):** Önizleme alanında Markdown metni, `Notion Kopyala`, `NotebookLM (.md)`, `DOCX İndir`, `PDF Kaydet` butonları ve seçili çalışma promptu.
-- [ ] **4. Görsel Galerisi ve İnteraktif Uyarı Kutusu (1280×800):** Ders görsellerinin küçük resimleri + `Resmi Kopyala` (PNG) butonu ve `> 🧩 İnteraktif Etkinlik` bağlantısı.
-- [ ] **5. Ayarlar (JSON Yedekleme) & Geri Bildirim Sekmesi (1280×800):** Dil seçimi (TR/EN/IT), JSON Yedekle/İçe Aktar veya Geri Bildirim sekmesinin sade görünümü.
-- [ ] *(İsteğe bağlı — Chrome)* **Küçük Tanıtım Kutucuğu (Small Promo Tile):** 440×280 px PNG/JPEG.
+Hazır görsel varlıklar (`docs/store-assets/`):
+- [x] **1. Ana Görünüm ve 3 Katmanlı Klasör Ağacı (1280×800 PNG, telif blurlu):** `docs/store-assets/01-folder-tree.png`
+- [x] **2. Otomatik Toplama ve Odak Modu Desteği (1280×800 PNG, telif blurlu):** `docs/store-assets/02-auto-collect.png`
+- [x] **3. Hazır Çalışma Promptları & NotebookLM/Notion (1280×800 PNG, telif blurlu):** `docs/store-assets/03-ai-study-prompts.png`
+- [x] **4. DOCX & Görselli PDF Dışa Aktarım (1280×800 PNG, telif blurlu):** `docs/store-assets/04-clean-pdf-docx-export.png`
+- [x] **5. Açık Kaynak, Gizlilik & 3 Dil (1280×800 PNG):** `docs/store-assets/05-open-source-privacy.png`
+- [x] **Küçük Tanıtım Kutucuğu (Small Promo Tile, 440×280 PNG, alpha kanalsız):** `docs/store-assets/promo-tile-440x280.png`
+- [x] **YouTube Tanıtım Videosu:** Viroof YouTube kanalına yüklendi ve Chrome Web Store vitrinine URL olarak eklendi.
 
 ---
 
@@ -230,15 +257,17 @@ Bu komutlar aşağıdaki iki temiz dağıtım paketini üretir:
 1. [Chrome Web Store Developer Dashboard](https://chrome.google.com/webstore/devconsole) hesabınıza giriş yapın.
 2. **Add new item** butonuna tıklayın ve **`dist/fednotes-collector-chrome-v2.0.0.zip`** dosyasını yükleyin.
 3. **Store listing** sekmesinde:
-   *   Kısa ve uzun açıklamaları Bölüm 1'den (TR ve/veya EN) yapıştırın.
-   *   Kategori olarak **Education** (Eğitim) veya **Productivity** (Üretkenlik) seçin.
-   *   128×128 ikonu (`icons/icon-128.png`) ve 1280×800 ekran görüntülerini yükleyin.
-   *   Ana sayfa / Destek URL'si olarak `https://github.com/Viroof/fednotes-collector` adresini girin.
+   *   `_locales/` sayesinde açılan **English**, **Italiano** ve **Türkçe** sekmelerine Bölüm 1'deki ilgili açıklamaları ayrı ayrı yapıştırın (Keyword Spam önlenir).
+   *   Kategori olarak **Education** (Eğitim) seçin.
+   *   128×128 ikonu (`icons/icon-128.png`), 5 adet 1280×800 ekran görüntüsünü ve 440×280 tanıtım kutucuğunu (`docs/store-assets/promo-tile-440x280.png`) yükleyin.
+   *   **Homepage URL:** `https://github.com/Viroof/fednotes-collector`
+   *   **Support URL:** `https://github.com/Viroof/fednotes-collector/issues`
 4. **Privacy practices** sekmesinde:
    *   Bölüm 2'deki **Single purpose** metnini yapıştırın.
    *   Bölüm 3'teki her izin gerekçesini ilgili kutuya yapıştırın.
    *   Bölüm 4'teki gibi **No, I am not using Remote code** seçin.
-   *   Bölüm 5'teki gibi hiçbir veri kategorisini işaretlemeyin, 3 Limited Use onay kutusunu işaretleyin ve `https://viroof.github.io/fednotes-collector/privacy.html` adresini girin.
+   *   Bölüm 5'e göre **Website content** kutusunu işaretleyin (önerilen) ve 3 Limited Use onay kutusunu işaretleyip `https://viroof.github.io/fednotes-collector/privacy.html` adresini girin.
+   *   Bölüm 5B'deki **Test instructions** metnini yapıştırın.
 5. **Save draft** → **Submit for review** ile incelemeye gönderin.
 
 ### Adım 3: Firefox Add-ons (AMO) Yükleme Adımları

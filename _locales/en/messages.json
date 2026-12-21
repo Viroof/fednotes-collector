@@ -1,0 +1,8 @@
+{
+  "appName": {
+    "message": "FedNotes Collector"
+  },
+  "appDesc": {
+    "message": "Stop copy-pasting page by page: turn full Federica units into NotebookLM, Notion or PDF notes in one click. Free & local."
+  }
+}

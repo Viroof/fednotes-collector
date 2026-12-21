@@ -186,7 +186,7 @@
       <div class="brand">
         <div>
           <h1>FedNotes Collector — Privacy Policy / Informativa sulla Privacy / Gizlilik Politikası</h1>
-          <p class="meta">Effective Date: <strong>2026-12-18</strong> &middot; Version: 2.0.0 &middot; Author: Viroof</p>
+          <p class="meta">Effective Date: <strong>2026-12-21</strong> &middot; Version: 2.0.0 &middot; Author: Viroof</p>
         </div>
         <nav class="lang-nav" aria-label="Language Selection">
           <a href="#en">English</a>
@@ -195,9 +195,9 @@
         </nav>
       </div>
       <div class="summary-banner">
-        <p><strong>TL;DR (EN):</strong> FedNotes Collector never collects, transmits, or sells personal data, course notes, or browsing history. Zero servers, zero analytics, zero ads — everything stays locally in your browser.</p>
-        <p><strong>In breve (IT):</strong> FedNotes Collector non raccoglie, non invia e non vende dati personali, appunti o cronologia. Zero server, zero tracciamento, zero pubblicità: tutto resta sul tuo browser.</p>
-        <p><strong>Özet (TR):</strong> FedNotes Collector hiçbir kişisel veriyi, ders notunu veya tarama geçmişini toplamaz ve dış sunuculara göndermez. Sıfır sunucu, sıfır takip, sıfır reklam — her şey tarayıcınızda kalır.</p>
+        <p><strong>TL;DR (EN):</strong> FedNotes Collector never transmits or sells personal data, course notes, or browsing history. Course content you collect from <code>federica.eu</code> stays strictly local in your browser. Zero servers, zero analytics, zero ads.</p>
+        <p><strong>In breve (IT):</strong> FedNotes Collector non invia né vende dati personali, appunti o cronologia. I contenuti raccolti da <code>federica.eu</code> restano esclusivamente sul tuo browser. Zero server, zero tracciamento, zero pubblicità.</p>
+        <p><strong>Özet (TR):</strong> FedNotes Collector hiçbir kişisel veriyi, ders notunu veya tarama geçmişini dış sunuculara göndermez veya satmaz. <code>federica.eu</code> üzerinden topladığınız içerikler yalnızca tarayıcınızda yerel olarak saklanır. Sıfır sunucu, sıfır takip, sıfır reklam.</p>
       </div>
     </header>
 
@@ -208,11 +208,12 @@
           This Privacy Policy explains transparently how the <strong>FedNotes Collector</strong> browser extension (for Google Chrome and Mozilla Firefox) handles your information.
         </p>
 
-        <h3>1. No Data Collection &amp; Zero Remote Transmission</h3>
+        <h3>1. Zero Remote Collection &amp; Local-Only Processing</h3>
         <p>
-          <strong>FedNotes Collector does not collect, transmit, sell, or share any user data.</strong>
+          <strong>FedNotes Collector does not collect data remotely, transmit, sell, or share any user data.</strong>
         </p>
         <ul>
+          <li>When you click Collect on a <code>federica.eu</code> course page, the extension reads course text, headings, page URLs, and course image links and stores them <strong>strictly locally</strong> inside your own browser on your device so you can organize and export your notes.</li>
           <li>No personal data, login credentials, authentication cookies, course content, saved notes, or browsing history are ever sent to any developer server or third party.</li>
           <li>The extension contains zero analytics, zero telemetry, zero advertising networks, and zero remote scripts.</li>
           <li>Browser cloud synchronization (<code>storage.sync</code>) is never used; your data is never synced to Google or Mozilla cloud accounts.</li>
@@ -223,7 +224,7 @@
           All data needed for the extension to function stays strictly inside your browser's local storage on your own device:
         </p>
         <ul>
-          <li><strong>Persistent local storage (<code>storage.local</code>):</strong> Stores your collected course notes, UI language preference, and optional custom CSS selector settings.</li>
+          <li><strong>Persistent local storage (<code>storage.local</code>):</strong> Stores your collected course notes (text, Federica section URLs, and course image URLs), UI language preference, and optional custom CSS selector settings. When opening the local PDF print preview, a temporary <code>printPayload</code> entry is written to <code>storage.local</code> and deleted immediately once the preview renders.</li>
           <li><strong>Temporary session storage (<code>storage.session</code>):</strong> Temporarily tracks multi-page unit collection progress during an active browser session and is cleared when collection ends or the browser closes.</li>
         </ul>
 
@@ -234,23 +235,31 @@
           <li><strong>Offline JSON Backup:</strong> From the extension Options page, you can export all notes to a local <code>.json</code> file or import them into another browser completely offline.</li>
         </ul>
 
-        <h3>4. Course Images &amp; Website Scope</h3>
+        <h3>4. Course Images, Website Scope &amp; Permissions</h3>
         <p>
-          FedNotes Collector runs exclusively on <code>federica.eu</code> and its subdomains (<code>*://*.federica.eu/*</code>). It does not request broad browsing history permissions (<code>tabs</code> or <code>activeTab</code>) and never accesses any other websites.
+          FedNotes Collector runs exclusively on <code>federica.eu</code> and its subdomains (<code>*://*.federica.eu/*</code>). It does not request broad browsing history permissions (<code>tabs</code> or <code>history</code>) and never accesses any other websites.
         </p>
         <p>
-          When showing thumbnails in the image gallery, copying a diagram as PNG to your clipboard, or building the local PDF print preview, images are fetched directly from <code>federica.eu</code> using your browser's existing session. Images are processed locally and never uploaded anywhere.
+          When showing thumbnails in the image gallery, copying a diagram as PNG to your clipboard, or building the local PDF print preview, authenticated image fetches are restricted in code strictly to <code>federica.eu</code> and its subdomains using your browser's existing session. Third-party image URLs are never fetched automatically, and images are processed locally and never uploaded anywhere.
         </p>
+        <ul>
+          <li><code>storage</code> &amp; <code>unlimitedStorage</code>: Store your notes, settings, and temporary collection state strictly on your device without hitting Chrome's 10 MB default quota.</li>
+          <li><code>scripting</code>: Inject the bundled local <code>src/content.js</code> into the top frame (<code>frameIds: [0]</code>) of an already-open <code>federica.eu</code> tab when you click Collect.</li>
+          <li><code>alarms</code>: 30-second watchdog timer to recover cleanly if a course page stalls during multi-page collection.</li>
+          <li><code>clipboardWrite</code>: Copy notes, PNG images, and non-personal diagnostic version text to your clipboard on explicit button clicks.</li>
+          <li><code>sidePanel</code> (Chrome only): Display your notes inside Chrome's side panel while you switch tabs.</li>
+          <li><code>*://*.federica.eu/*</code>: Extract course text and fetch authenticated course images solely from Federica Web Learning pages.</li>
+        </ul>
 
         <h3>5. Feedback Tab, External Links &amp; Diagnostic Info</h3>
         <ul>
-          <li><strong>External Links:</strong> Feedback form, browser store review, Privacy Policy, and GitHub links open in a new tab only when you explicitly click them. No background network requests are ever made. If you choose to open and submit the voluntary external Google Form, that submission is governed by Google's own privacy policy; the form is configured not to require email addresses or personal details.</li>
+          <li><strong>External Links:</strong> Feedback form, browser store review, Privacy Policy, and GitHub links open in a new tab only when you explicitly click them. No background network requests are ever made. If you choose to open and submit the voluntary external Google Form, that submission is governed by Google's own privacy policy; the form is configured not to require email addresses or personal details. If you voluntarily include personal data in a free-text comment, it is used solely for support or product improvement and deleted upon request.</li>
           <li><strong>Copy Technical Info:</strong> Clicking the diagnostic copy button copies only a non-personal version string to your clipboard: <code>FedNotes Collector v2.0.0 | Chrome/Firefox | language</code>. Course names, page URLs, note contents, and personal identifiers are never included.</li>
         </ul>
 
         <h3>6. GDPR Compliance</h3>
         <p>
-          Because FedNotes Collector does not collect, store on external servers, transmit, or process any personally identifiable information (PII), no user profiling, tracking, or remote personal data processing takes place under the EU General Data Protection Regulation (GDPR).
+          Because FedNotes Collector does not collect, store on external servers, transmit, or process any personal data off your device, no user profiling, tracking, or remote personal data processing takes place under the EU General Data Protection Regulation (GDPR). Your collected course notes remain entirely under your local control (exportable as JSON and deletable at any time).
         </p>
 
         <h3>7. Unofficial Tool Disclaimer &amp; Personal Study Use</h3>
@@ -263,10 +272,10 @@
 
         <h3>8. Contact &amp; Effective Date</h3>
         <p>
-          For questions about this policy or to inspect the source code, please visit the project repository or open an issue on <a class="ext-link" href="https://github.com/Viroof/fednotes-collector" target="_blank" rel="noopener noreferrer">github.com/Viroof/fednotes-collector</a>.
+          For questions about this policy, data deletion requests regarding voluntary feedback submissions, or to inspect the source code, open an issue on <a class="ext-link" href="https://github.com/Viroof/fednotes-collector/issues" target="_blank" rel="noopener noreferrer">github.com/Viroof/fednotes-collector/issues</a> or contact the developer via the verified contact email shown on the Chrome Web Store / Firefox Add-ons listing page.
         </p>
         <p>
-          Effective Date: <strong>2026-12-18</strong> (December 18, 2026).
+          Effective Date: <strong>2026-12-21</strong> (December 21, 2026).
         </p>
       </section>
 
@@ -276,11 +285,12 @@
           Questa Informativa sulla Privacy spiega in modo trasparente come l'estensione del browser <strong>FedNotes Collector</strong> (per Google Chrome e Mozilla Firefox) gestisce i dati.
         </p>
 
-        <h3>1. Nessuna raccolta dati e nessuna trasmissione remota</h3>
+        <h3>1. Zero raccolta remota ed elaborazione solo locale</h3>
         <p>
-          <strong>FedNotes Collector non raccoglie, non trasmette, non vende e non condivide alcun dato degli utenti.</strong>
+          <strong>FedNotes Collector non raccoglie dati da remoto, non trasmette, non vende e non condivide alcun dato degli utenti.</strong>
         </p>
         <ul>
+          <li>Quando avvii la raccolta su una pagina di <code>federica.eu</code>, l'estensione legge testo del corso, titoli, URL delle sezioni e link alle immagini salvandoli <strong>esclusivamente in locale</strong> sul tuo browser e dispositivo per permetterti di organizzare ed esportare i tuoi appunti.</li>
           <li>Nessun dato personale, credenziale di accesso, cookie di sessione, contenuto dei corsi, appunto salvato o cronologia di navigazione viene mai inviato a server dello sviluppatore o a terze parti.</li>
           <li>L'estensione non contiene sistemi di analisi (analytics), telemetria, reti pubblicitarie né script remoti.</li>
           <li>La sincronizzazione cloud del browser (<code>storage.sync</code>) non viene utilizzata: i dati non vengono mai copiati su account Google o Mozilla.</li>
@@ -291,7 +301,7 @@
           Tutti i dati necessari al funzionamento dell'estensione restano esclusivamente nella memoria locale del browser sul tuo dispositivo:
         </p>
         <ul>
-          <li><strong>Memoria locale permanente (<code>storage.local</code>):</strong> Contiene gli appunti raccolti, la lingua dell'interfaccia e gli eventuali selettori CSS personalizzati.</li>
+          <li><strong>Memoria locale permanente (<code>storage.local</code>):</strong> Contiene gli appunti raccolti (testo, URL delle sezioni Federica e URL delle immagini del corso), la lingua dell'interfaccia e gli eventuali selettori CSS personalizzati. Quando apri l'anteprima locale PDF, viene creata una chiave temporanea <code>printPayload</code> eliminata subito dopo il caricamento della pagina.</li>
           <li><strong>Memoria temporanea di sessione (<code>storage.session</code>):</strong> Registra temporaneamente l'avanzamento della raccolta multipagina durante la sessione attiva e viene cancellata al termine o alla chiusura del browser.</li>
         </ul>
 
@@ -302,23 +312,31 @@
           <li><strong>Backup JSON offline:</strong> Dalla pagina Impostazioni puoi esportare tutti gli appunti in un file <code>.json</code> locale e reimportarli in un altro browser completamente offline.</li>
         </ul>
 
-        <h3>4. Immagini dei corsi e ambito di accesso ai siti</h3>
+        <h3>4. Immagini dei corsi, ambito dei siti e permessi</h3>
         <p>
-          FedNotes Collector funziona esclusivamente su <code>federica.eu</code> e relativi sottodomini (<code>*://*.federica.eu/*</code>). Non richiede permessi generali per leggere la cronologia di navigazione e non accede a nessun altro sito web.
+          FedNotes Collector funziona esclusivamente su <code>federica.eu</code> e relativi sottodomini (<code>*://*.federica.eu/*</code>). Non richiede permessi generali per leggere la cronologia di navigazione (<code>tabs</code> o <code>history</code>) e non accede a nessun altro sito web.
         </p>
         <p>
-          Per mostrare le anteprime nella galleria immagini, copiare un grafico in formato PNG o generare l'anteprima locale PDF, le immagini vengono scaricate direttamente da <code>federica.eu</code> utilizzando la tua sessione attiva del browser e restano esclusivamente sul tuo dispositivo.
+          Per mostrare le anteprime nella galleria immagini, copiare un grafico in formato PNG o generare l'anteprima locale PDF, il recupero autenticato delle immagini è limitato nel codice esclusivamente a <code>federica.eu</code> e ai suoi sottodomini tramite la sessione attiva del browser. Gli URL di immagini di terze parti non vengono mai scaricati automaticamente e le immagini restano esclusivamente sul tuo dispositivo.
         </p>
+        <ul>
+          <li><code>storage</code> e <code>unlimitedStorage</code>: Salvare appunti, impostazioni e stato temporaneo di raccolta solo sul tuo dispositivo senza superare il limite predefinito di 10 MB di Chrome.</li>
+          <li><code>scripting</code>: Iniettare localmente il file <code>src/content.js</code> nel frame principale (<code>frameIds: [0]</code>) di una scheda <code>federica.eu</code> già aperta quando avvii la raccolta.</li>
+          <li><code>alarms</code>: Timer di sicurezza di 30 secondi per ripristinare correttamente la raccolta multipagina se una pagina si blocca.</li>
+          <li><code>clipboardWrite</code>: Copiare appunti, immagini PNG e stringa tecnica anonima solo al clic esplicito sui relativi pulsanti.</li>
+          <li><code>sidePanel</code> (solo Chrome): Mostrare gli appunti nel pannello laterale mentre cambi scheda.</li>
+          <li><code>*://*.federica.eu/*</code>: Leggere i contenuti dei corsi e scaricare le relative immagini autenticate solo da Federica Web Learning.</li>
+        </ul>
 
         <h3>5. Scheda Feedback, link esterni e info tecniche</h3>
         <ul>
-          <li><strong>Link esterni:</strong> I pulsanti per il modulo di feedback, la valutazione sullo store, l'informativa sulla privacy e GitHub aprono una nuova scheda solo su tua azione esplicita. Non viene eseguita alcuna richiesta di rete in background. Se scegli di compilare il modulo Google facoltativo, si applica l'informativa sulla privacy di Google; il modulo è configurato per non richiedere email né dati personali.</li>
+          <li><strong>Link esterni:</strong> I pulsanti per il modulo di feedback, la valutazione sullo store, l'informativa sulla privacy e GitHub aprono una nuova scheda solo su tua azione esplicita. Non viene eseguita alcuna richiesta di rete in background. Se scegli di compilare il modulo Google facoltativo, si applica l'informativa sulla privacy di Google; il modulo è configurato per non richiedere email né dati personali. Se inserisci volontariamente dati personali in un commento testuale, saranno usati solo per supporto o miglioramento del prodotto e cancellati su richiesta.</li>
           <li><strong>Copia info tecniche:</strong> Questo pulsante copia negli appunti solo una stringa di versione priva di dati personali: <code>FedNotes Collector v2.0.0 | Chrome/Firefox | lingua</code>. Non include mai nomi di corsi, URL o testi degli appunti.</li>
         </ul>
 
         <h3>6. Conformità al GDPR</h3>
         <p>
-          Poiché FedNotes Collector non raccoglie, non trasmette e non elabora su server esterni alcun dato personale identificabile (PII), non viene effettuata alcuna attività di profilazione, tracciamento o trattamento remoto di dati personali ai sensi del Regolamento Europeo GDPR.
+          Poiché FedNotes Collector non raccoglie, non trasmette e non elabora su server esterni alcun dato personale, non viene effettuata alcuna attività di profilazione, tracciamento o trattamento remoto di dati personali ai sensi del Regolamento Europeo GDPR. Gli appunti raccolti restano sotto il tuo pieno controllo locale (esportabili in JSON ed eliminabili in qualsiasi momento).
         </p>
 
         <h3>7. Esclusione di affiliazione e uso personale per lo studio</h3>
@@ -331,10 +349,10 @@
 
         <h3>8. Contatti e data di decorrenza</h3>
         <p>
-          Per domande su questa informativa o per ispezionare il codice sorgente, visita il repository o apri una segnalazione su <a class="ext-link" href="https://github.com/Viroof/fednotes-collector" target="_blank" rel="noopener noreferrer">github.com/Viroof/fednotes-collector</a>.
+          Per domande su questa informativa, richieste di cancellazione relative al feedback volontario o per ispezionare il codice sorgente, apri una segnalazione su <a class="ext-link" href="https://github.com/Viroof/fednotes-collector/issues" target="_blank" rel="noopener noreferrer">github.com/Viroof/fednotes-collector/issues</a> oppure contatta lo sviluppatore tramite l'email di contatto verificata presente sulla pagina dello store Chrome Web Store / Firefox Add-ons.
         </p>
         <p>
-          Data di entrata in vigore: <strong>2026-12-18</strong> (18 dicembre 2026).
+          Data di entrata in vigore: <strong>2026-12-21</strong> (21 dicembre 2026).
         </p>
       </section>
 
@@ -344,11 +362,12 @@
           Bu gizlilik politikası, <strong>FedNotes Collector</strong> tarayıcı eklentisinin (Google Chrome ve Mozilla Firefox sürümleri) verilerinizi nasıl işlediğini şeffaf biçimde açıklar.
         </p>
 
-        <h3>1. Veri Toplama ve Uzak Sunucu Kullanımı</h3>
+        <h3>1. Uzak Veri Toplama Yok &amp; Yalnızca Yerel İşleme</h3>
         <p>
-          <strong>FedNotes Collector hiçbir veri toplamaz ve hiçbir harici sunucuya veri göndermez.</strong>
+          <strong>FedNotes Collector uzaktan hiçbir veri toplamaz ve hiçbir harici sunucuya veri göndermez.</strong>
         </p>
         <ul>
+          <li>Bir <code>federica.eu</code> ders sayfasında "Topla" butonuna bastığınızda eklenti ders metnini, başlıkları, sayfa URL'lerini ve ders görsel bağlantılarını okur ve notlarınızı düzenleyip dışa aktarabilmeniz için <strong>yalnızca kendi cihazınızdaki tarayıcıda yerel olarak</strong> saklar.</li>
           <li>Kişisel bilgileriniz, kimlik/oturum bilgileriniz, ders içerikleriniz, notlarınız ve tarama geçmişiniz hiçbir geliştirici sunucusuna veya üçüncü tarafa aktarılmaz.</li>
           <li>Eklentide analitik, telemetri, hata izleme aracı, reklam ağı veya uzak kod bulunmaz.</li>
           <li>Tarayıcı bulut eşitlemesi (<code>storage.sync</code>) kullanılmaz; verileriniz Google veya Mozilla bulut hesaplarına kopyalanmaz.</li>
@@ -359,7 +378,7 @@
           Eklentinin çalışması için gereken tüm veriler yalnızca kendi cihazınızdaki yerel tarayıcı depolamasında saklanır:
         </p>
         <ul>
-          <li><strong>Kalıcı yerel depolama (<code>storage.local</code>):</strong> Topladığınız ders notları, dil tercihiniz ve isteğe bağlı özel CSS seçici ayarlarınız burada tutulur.</li>
+          <li><strong>Kalıcı yerel depolama (<code>storage.local</code>):</strong> Topladığınız ders notları (metin, Federica bölüm URL'leri ve ders görseli URL'leri), dil tercihiniz ve isteğe bağlı özel CSS seçici ayarlarınız burada tutulur. Yerel PDF yazdırma önizlemesi açılırken geçici bir <code>printPayload</code> kaydı oluşturulur ve sayfa işlendiği anda silinir.</li>
           <li><strong>Geçici oturum depolaması (<code>storage.session</code>):</strong> Çok sayfalı otomatik toplama sırasında kalınan sayfa ve ilerleme durumu yalnızca tarayıcı oturumu süresince geçici olarak saklanır ve işlem bittiğinde ya da tarayıcı kapandığında temizlenir.</li>
         </ul>
 
@@ -370,23 +389,31 @@
           <li><strong>Çevrimdışı JSON Yedekleme:</strong> Ayarlar sayfasındaki <strong>JSON Yedekle / İçe Aktar</strong> özelliğiyle tüm notlarınızı kendi bilgisayarınıza yerel bir <code>.json</code> dosyası olarak indirebilir veya başka bir tarayıcıya aktarabilirsiniz.</li>
         </ul>
 
-        <h3>4. Ders Görselleri ve Site Erişim Kapsamı</h3>
+        <h3>4. Ders Görselleri, Site Erişim Kapsamı ve İzinler</h3>
         <p>
-          Eklenti yalnızca <code>federica.eu</code> ve alt alan adlarında (<code>*://*.federica.eu/*</code>) çalışır; genel tarama geçmişi izni istemez ve diğer web sitelerine erişmez.
+          Eklenti yalnızca <code>federica.eu</code> ve alt alan adlarında (<code>*://*.federica.eu/*</code>) çalışır; genel tarama geçmişi izni (<code>tabs</code> veya <code>history</code>) istemez ve diğer web sitelerine erişmez.
         </p>
         <p>
-          Görsel galerisinde küçük resim göstermek, görseli PNG olarak panonuza kopyalamak veya yerel PDF yazdırma görünümüne eklemek amacıyla ders görselleri yalnızca <code>federica.eu</code> adresinden, tarayıcınızın kendi mevcut oturumu kullanılarak doğrudan cihazınıza çekilir. Hiçbir üçüncü taraf sunucuya yüklenmez.
+          Görsel galerisinde küçük resim göstermek, görseli PNG olarak panonuza kopyalamak veya yerel PDF yazdırma görünümüne eklemek amacıyla yapılan kimlik doğrulamalı görsel indirme işlemleri kod içinde kesin olarak yalnızca <code>federica.eu</code> ve alt alan adlarıyla sınırlandırılmıştır. Üçüncü taraf görsel bağlantıları otomatik olarak çekilmez ve hiçbir görsel harici sunucuya yüklenmez.
         </p>
+        <ul>
+          <li><code>storage</code> ve <code>unlimitedStorage</code>: Notları, ayarları ve geçici toplama durumunu Chrome'un 10 MB varsayılan sınırına takılmadan yalnızca cihazınızda saklamak.</li>
+          <li><code>scripting</code>: Kullanıcı "Topla" dediğinde eklenti yüklenmeden önce açık olan <code>federica.eu</code> sekmesinin üst çerçevesine (<code>frameIds: [0]</code>) yerel <code>src/content.js</code> dosyasını eklemek.</li>
+          <li><code>alarms</code>: Çok sayfalı toplama sırasında bir sayfa takılırsa 30 saniyede güvenli biçimde toparlanmak veya durmak.</li>
+          <li><code>clipboardWrite</code>: Kullanıcı butona tıkladığında notları, PNG görsellerini ve anonim sürüm bilgisini panoya kopyalamak.</li>
+          <li><code>sidePanel</code> (yalnızca Chrome): Başka sekmelere geçerken not panelini açık tutmak.</li>
+          <li><code>*://*.federica.eu/*</code>: Yalnızca Federica Web Learning sayfalarındaki ders metinlerini ve oturumlu görselleri okumak.</li>
+        </ul>
 
         <h3>5. Geri Bildirim Sekmesi, Dış Bağlantılar ve Teknik Bilgi Kopyalama</h3>
         <ul>
-          <li><strong>Dış Bağlantılar:</strong> Geri Bildirim sekmesindeki Google Form, mağaza değerlendirme, gizlilik politikası ve GitHub butonları yalnızca siz tıkladığınızda ilgili sayfayı yeni bir sekmede açar; arka planda hiçbir otomatik istek yapılmaz. İsteğe bağlı olarak harici Google Form'u doldurmayı seçerseniz ilgili form Google'ın kendi gizlilik politikasına tabidir; form e-posta veya kişisel bilgi istemeyecek şekilde ayarlanmıştır.</li>
+          <li><strong>Dış Bağlantılar:</strong> Geri Bildirim sekmesindeki Google Form, mağaza değerlendirme, gizlilik politikası ve GitHub butonları yalnızca siz tıkladığınızda ilgili sayfayı yeni bir sekmede açar; arka planda hiçbir otomatik istek yapılmaz. İsteğe bağlı olarak harici Google Form'u doldurmayı seçerseniz ilgili form Google'ın kendi gizlilik politikasına tabidir; form e-posta veya kişisel bilgi istemeyecek şekilde ayarlanmıştır. Serbest metin alanına gönüllü olarak kişisel bilgi yazarsanız yalnızca destek ve ürün geliştirme amacıyla kullanılır ve talep halinde silinir.</li>
           <li><strong>Teknik Bilgiyi Kopyala:</strong> Bu butona tıkladığınızda panonuza yalnızca kişisel veri içermeyen şu sürüm dizesi kopyalanır: <code>FedNotes Collector v2.0.0 | Chrome/Firefox | dil</code>. Ders adları, sayfa adresleri veya not metinleri asla eklenmez.</li>
         </ul>
 
         <h3>6. GDPR (AB Veri Koruma Tüzüğü) Uyumu</h3>
         <p>
-          FedNotes Collector hiçbir kişisel veriyi toplamadığı, harici sunucularda saklamadığı veya işlemediği için GDPR kapsamında kullanıcı profilleme, takip veya sunucu taraflı kişisel veri işleme faaliyeti gerçekleşmez.
+          FedNotes Collector hiçbir kişisel veriyi cihazınız dışında toplamadığı, harici sunucularda saklamadığı veya işlemediği için GDPR kapsamında kullanıcı profilleme, takip veya sunucu taraflı kişisel veri işleme faaliyeti gerçekleşmez. Topladığınız notlar tamamen yerel kontrolünüzdedir (JSON olarak dışa aktarılabilir ve dilediğiniz an silinebilir).
         </p>
 
         <h3>7. Resmi Olmayan Araç Beyanı ve Kişisel Çalışma Kullanımı</h3>
@@ -399,10 +426,10 @@
 
         <h3>8. İletişim ve Yürürlük Tarihi</h3>
         <p>
-          Gizlilik politikası veya açık kaynak kodla ilgili soru ve talepleriniz için projenin GitHub deposu üzerinden iletişime geçebilirsiniz: <a class="ext-link" href="https://github.com/Viroof/fednotes-collector" target="_blank" rel="noopener noreferrer">github.com/Viroof/fednotes-collector</a>.
+          Gizlilik politikası, gönüllü geri bildirim silme talepleri veya açık kaynak kodla ilgili sorularınız için GitHub sorunlar sayfasını (<a class="ext-link" href="https://github.com/Viroof/fednotes-collector/issues" target="_blank" rel="noopener noreferrer">github.com/Viroof/fednotes-collector/issues</a>) kullanabilir ya da Chrome Web Store / Firefox Add-ons mağaza sayfasında görünen doğrulanmış geliştirici e-posta adresinden ulaşabilirsiniz.
         </p>
         <p>
-          Yürürlük Tarihi: <strong>2026-12-18</strong> (18 Aralık 2026).
+          Yürürlük Tarihi: <strong>2026-12-21</strong> (21 Aralık 2026).
         </p>
       </section>
     </main>
